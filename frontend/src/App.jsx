@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 // Cleanly formats AI Assist responses with headings, bold text, lists, and code blocks
 function FormattedAiResponse({ text }) {
@@ -411,7 +412,7 @@ function App() {
       formData.append('hasManualEdits', String(isEditingReport || appliedFixesLog.length > 0 || textToExport !== savedReportText));
       formData.append('appliedFixes', JSON.stringify(appliedFixesLog));
 
-      const res = await fetch('http://localhost:5000/api/export-edited-pdf', {
+      const res = await fetch(`${API_URL}/api/export-edited-pdf`, {
         method: 'POST',
         body: formData,
       });
@@ -444,7 +445,7 @@ function App() {
     }
     setFetchingDoc(true);
     try {
-      const res = await fetch('http://localhost:5000/api/fetch-google-doc', {
+      const res = await fetch(`${API_URL}/api/fetch-google-doc`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reportUrl: reportUrl.trim() }),
@@ -498,7 +499,7 @@ function App() {
 
     setExtracting(true);
     try {
-      const res = await fetch('http://localhost:5000/api/extract-file', {
+      const res = await fetch(`${API_URL}/api/extract-file`, {
         method: 'POST',
         body: formData,
       });
@@ -540,7 +541,7 @@ function App() {
     try {
       let currentText = reportText;
       if (activeTab === 'url' && reportUrl.trim() && !currentText.trim()) {
-        const docRes = await fetch('http://localhost:5000/api/fetch-google-doc', {
+       const docRes = await fetch(`${API_URL}/api/fetch-google-doc`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ reportUrl: reportUrl.trim() }),
@@ -559,7 +560,7 @@ function App() {
         }
       }
 
-      const res = await fetch('http://localhost:5000/api/review-report', {
+    const res = await fetch(`${API_URL}/api/review-report`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reportText: currentText, reportUrl }),
@@ -586,7 +587,7 @@ function App() {
     setSearchResult(null);
 
     try {
-      const res = await fetch('http://localhost:5000/api/query-report', {
+      const res = await fetch(`${API_URL}/api/query-report`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
